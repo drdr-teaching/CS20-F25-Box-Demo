@@ -70,6 +70,7 @@ void testWeirdBox() {
     cout << "What's about to happen? (look at empty box)" << endl;
     try { // block for code that might throw an exception
         cout << b.look() << endl;
+        cout << "if this line of code runs, the test has failed" << endl;
     } catch (...) { // if any of the above "threw an exception", this block runs
         cout << "hey, that box was empty (expection thrown, good)" << endl;
     }
