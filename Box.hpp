@@ -4,20 +4,24 @@
  * A Box is either empty,
  * or it has a singular value in it.
  * (A Box is only big enough to hold one thing.)
+ * 
+ * When we make this a template class, we changed int -> T
+ * so we can say Box<int> or Box<string>
  */
+template <typename T>
 class Box {
 private:
-    int item;
+    T item;
     bool has_item;
 public:
     // constructor (makes an empty box)
     Box();
 
     // put something into the box
-    void put(int item);
+    void put(T item);
 
     // see what's currently in the box
-    int look() const;
+    T look() const;
 
     // remove what's currently in the box
     void remove();
@@ -26,14 +30,15 @@ public:
     bool isEmpty() const;
 };
 
-
-Box::Box() {
+template <typename T>
+Box<T>::Box() {
     // the box starts out empty
     has_item = false;
     // note: item will be uninitialized until something is put in the box
 }
 
-void Box::put(int item) {
+template <typename T>
+void Box<T>::put(T item) {
     has_item = true;
     // a local variable variable has the same name as a member variable...
     // that's allowed:
@@ -42,7 +47,8 @@ void Box::put(int item) {
     this->item = item;
 }
 
-int Box::look() const {
+template <typename T>
+T Box<T>::look() const {
     if (has_item) {
         return item;
     } else {
@@ -50,11 +56,13 @@ int Box::look() const {
     }
 }
 
-void Box::remove() {
+template <typename T>
+void Box<T>::remove() {
     has_item = false;
 }
 
-bool Box::isEmpty() const {
+template <typename T>
+bool Box<T>::isEmpty() const {
     // if has_item is true, we want to say "false"
     // and inversely, if has_item is false, we want to say "true"
     return !has_item;
