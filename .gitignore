@@ -1,0 +1,4 @@
+*.out
+*.exe
+*.gch
+.DS_Store
