@@ -13,12 +13,18 @@ void printBox(const Box &box);
 // Test basic box operations
 void testBox();
 
+// Test weird situations
+void testWeirdBox();
+
 /**
  * Main program
  */
 
 int main() {
     testBox();
+    cout << endl;
+    testWeirdBox();
+    cout << endl;
     return 0;
 }
 
@@ -49,4 +55,15 @@ void testBox() {
     cout << "== put(5), Expecting to see a 5:" << endl;
     myBox.put(5);
     printBox(myBox);
+}
+
+void testWeirdBox() {
+    cout << "==== Testing weird box scenarios" << endl;
+    Box b;
+    cout << "What's about to happen? (look at empty box)" << endl;
+    try { // block for code that might throw an exception
+        cout << b.look() << endl;
+    } catch (...) { // if any of the above "threw an exception", this block runs
+        cout << "hey, that box was empty (expection thrown, good)" << endl;
+    }
 }

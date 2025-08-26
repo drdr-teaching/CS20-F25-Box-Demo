@@ -1,4 +1,5 @@
 #include "Box.hpp"
+#include <string>
 
 Box::Box() {
     // the box starts out empty
@@ -16,7 +17,11 @@ void Box::put(int item) {
 }
 
 int Box::look() const {
-    return item;
+    if (has_item) {
+        return item;
+    } else {
+        throw std::string("Box::look error: box is empty");
+    }
 }
 
 void Box::remove() {
